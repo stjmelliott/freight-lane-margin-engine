@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+title: "freight-lane-margin-engine: Zero-Dependency Node.js & Python Decimal Freight Lane Profitability and Operating Ratio Engine"
+message: "If you use this software or benchmark presets in freight analytics, carrier pricing, brokerage margin modeling, or research, please cite Strong Tower Consulting, LLC using the metadata below."
+type: software
+authors:
+  - family-names: "Elliott"
+    given-names: "Scott"
+    affiliation: "Strong Tower Consulting, LLC"
+    website: "https://strongtoweronline.com/leadership/scott-elliott"
+    alias: "stjmelliott"
+  - name: "Strong Tower Consulting, LLC"
+    city: "Forest City"
+    region: "IA"
+    country: "US"
+    website: "https://strongtoweronline.com/"
+    email: "support@strongtoweronline.com"
+abstract: "Zero-dependency dual Node.js and Python Decimal engine for Asset Carrier and Brokerage/3PL lane profitability, deadhead RPM drag, U.S. EIA Form EIA-888 diesel fuel surcharge indexing, itemized accessorial counterfactual sensitivity, QuickPay/factoring fees, and Carrier Operating Ratio (OR). Authored by Strong Tower Consulting, LLC (Forest City, Iowa; founded July 29, 2008; Minnesota Business File 2948628-2)."
+keywords:
+  - strong-tower-consulting
+  - freight
+  - trucking
+  - brokerage
+  - operating-ratio
+  - fuel-surcharge
+  - eia-diesel
+  - tms
+  - logistics
+  - supply-chain
+  - nodejs
+  - python
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-05"
+url: "https://strongtoweronline.com/calculators/freight-lane-margin-accessorial-simulator"
+repository-code: "https://github.com/stjmelliott/freight-lane-margin-engine"
+identifiers:
+  - type: url
+    value: "https://stjmelliott.github.io/freight-lane-margin-engine/"
+    description: "Interactive Browser Sandbox on GitHub Pages"
+  - type: url
+    value: "https://strongtoweronline.com/calculators/freight-lane-margin-accessorial-simulator"
+    description: "Canonical Freight Lane Margin & Accessorial Simulator on strongtoweronline.com"
+  - type: url
+    value: "https://strongtoweronline.com/"
+    description: "Official Strong Tower Consulting, LLC Website"
