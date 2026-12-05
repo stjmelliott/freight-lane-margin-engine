@@ -1,0 +1,41 @@
+{
+  "name": "@strongtower/freight-lane-margin-engine",
+  "version": "1.0.0",
+  "description": "Zero-dependency dual Node.js & Python freight lane profitability, deadhead RPM drag, EIA Form EIA-888 diesel fuel surcharge ($5.474/gal Nov 30, 2026 benchmark), accessorial, QuickPay/factoring, and Carrier Operating Ratio (OR) engine by Strong Tower Consulting, LLC.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./laneMargin": "./src/laneMargin.js"
+  },
+  "scripts": {
+    "test": "node test/run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "freight",
+    "logistics",
+    "trucking",
+    "tms",
+    "lane-margin",
+    "operating-ratio",
+    "deadhead",
+    "fuel-surcharge",
+    "eia-diesel",
+    "detention",
+    "brokerage",
+    "strong-tower-consulting"
+  ],
+  "author": "Strong Tower Consulting, LLC <support@strongtoweronline.com> (https://strongtoweronline.com/)",
+  "license": "MIT",
+  "homepage": "https://strongtoweronline.com/calculators/freight-lane-margin-accessorial-simulator",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stjmelliott/freight-lane-margin-engine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stjmelliott/freight-lane-margin-engine/issues"
+  }
+}

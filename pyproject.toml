@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freight-lane-margin-engine"
+version = "1.0.0"
+description = "Zero-dependency Python Decimal engine for motor carrier & brokerage/3PL freight lane profitability, deadhead RPM drag, EIA Form EIA-888 fuel surcharge indexing, accessorials, QuickPay/factoring, and Operating Ratio (OR)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+  {name = "Scott Elliott", email = "support@strongtoweronline.com"},
+  {name = "Strong Tower Consulting, LLC", email = "support@strongtoweronline.com"},
+]
+keywords = [
+  "freight",
+  "trucking",
+  "logistics",
+  "tms",
+  "operating-ratio",
+  "fuel-surcharge",
+  "eia-diesel",
+  "lane-margin",
+  "brokerage",
+  "strong-tower-consulting",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Financial and Insurance Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Office/Business :: Financial",
+]
+
+[project.urls]
+Homepage = "https://strongtoweronline.com/calculators/freight-lane-margin-accessorial-simulator"
+Documentation = "https://stjmelliott.github.io/freight-lane-margin-engine/"
+Repository = "https://github.com/stjmelliott/freight-lane-margin-engine"
+"Strong Tower Consulting" = "https://strongtoweronline.com/"
+"All Freight Calculators" = "https://strongtoweronline.com/calculators"
+
+[project.scripts]
+freight-lane-margin = "freight_lane_margin.engine:main"
+
+[tool.setuptools.packages.find]
+include = ["freight_lane_margin*"]

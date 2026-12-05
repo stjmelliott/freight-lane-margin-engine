@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>freight-lane-margin-engine — Node.js &amp; Python Carrier/Broker Margin &amp; OR Toolkit | Strong Tower Consulting, LLC</title>
+  <meta name="description" content="Zero-dependency dual Node.js and Python Decimal freight lane profitability engine for Asset Carriers and Brokers/3PLs: deadhead RPM drag, EIA Form EIA-888 Nov 30, 2026 diesel fuel surcharge ($5.474/gal), detention/layover/TONU/lumper accessorials, QuickPay fees, and Carrier Operating Ratio (OR). Authored by Strong Tower Consulting, LLC (Est. 2008).">
+  <link rel="canonical" href="https://strongtoweronline.com/calculators/freight-lane-margin-accessorial-simulator">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="freight-lane-margin-engine — Open-Source Carrier &amp; Broker Lane Profitability Engine">
+  <meta property="og:description" content="Zero-dependency Node.js &amp; Python Decimal engine for freight lane margin, deadhead RPM drag, EIA Form EIA-888 fuel surcharge ($5.474/gal), accessorial sensitivity, and Operating Ratio (OR).">
+  <meta property="og:url" content="https://stjmelliott.github.io/freight-lane-margin-engine/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "freight-lane-margin-engine",
+    "version": "1.0.0",
+    "description": "Zero-dependency dual Node.js and Python Decimal package implementing exact Asset Carrier and Brokerage/3PL freight lane profitability, deadhead RPM drag, U.S. EIA Form EIA-888 fuel surcharge indexing ($5.474/gal Nov 30, 2026 national benchmark), detention/layover/TONU/lumper/stop-off accessorial sensitivity, driver CPM and percentage splits, QuickPay/factoring fees, Carrier Operating Ratio (OR), and break-even solvers.",
+    "codeRepository": "https://github.com/stjmelliott/freight-lane-margin-engine",
+    "url": "https://stjmelliott.github.io/freight-lane-margin-engine/",
+    "mainEntityOfPage": "https://strongtoweronline.com/calculators/freight-lane-margin-accessorial-simulator",
+    "isPartOf": "https://strongtoweronline.com/calculators",
+    "license": "https://opensource.org/licenses/MIT",
+    "programmingLanguage": ["JavaScript", "Python"],
+    "runtimePlatform": ["Node.js >= 18", "Python >= 3.9"],
+    "sameAs": [
+      "https://github.com/stjmelliott/freight-lane-margin-engine",
+      "https://stjmelliott.github.io/freight-lane-margin-engine/",
+      "https://strongtoweronline.com/calculators/freight-lane-margin-accessorial-simulator",
+      "https://strongtoweronline.com/calculators"
+    ],
+    "author": {
+      "@type": "Organization",
+      "name": "Strong Tower Consulting, LLC",
+      "url": "https://strongtoweronline.com/",
+      "foundingDate": "2008-07-29",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Forest City",
+        "addressRegion": "IA",
+        "addressCountry": "US"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Strong Tower Consulting, LLC",
+      "url": "https://strongtoweronline.com/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --void: #0c0709;
+      --void-2: #130a0d;
+      --panel: #150b0f;
+      --panel-2: #1e1116;
+      --line: rgba(255, 236, 240, 0.11);
+      --line-2: rgba(255, 236, 240, 0.2);
+      --maroon: #7a1f2e;
+      --maroon-deep: #4e1019;
+      --accent: #c97483;
+      --accent-soft: rgba(201, 116, 131, 0.22);
+      --ink: #f7f1f2;
+      --ink-2: #d8c7cb;
+      --muted: #a68f95;
+      --good: #5ed4a5;
+      --warn: #f0b95b;
+      --loss: #ef6351;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: radial-gradient(900px 480px at 85% -5%, rgba(122, 31, 46, 0.34), transparent 65%), var(--void); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
+    a { color: #f0b3be; text-decoration: none; }
+    a:hover { color: #ffffff; text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header { border-bottom: 1px solid var(--line); background: rgba(12, 7, 9, 0.85); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+    .brand { font-family: var(--mono); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+    .brand-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; }
+    .hero { padding: 42px 0 28px; }
+    .eyebrow { display: inline-block; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent-soft); background: rgba(122, 31, 46, 0.25); border-radius: 999px; padding: 5px 12px; margin-bottom: 14px; }
+    h1 { margin: 0 0 12px; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.12; letter-spacing: -0.02em; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lead { max-width: 780px; color: var(--ink-2); font-size: 16px; margin: 0 0 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; font-family: var(--mono); font-size: 12.5px; font-weight: 600; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--ink); transition: all 0.18s ease; }
+    .btn:hover { text-decoration: none; border-color: var(--accent); background: rgba(122, 31, 46, 0.36); }
+    .btn-primary { background: linear-gradient(135deg, var(--maroon), #9e2b40); border-color: var(--accent); color: #fff; box-shadow: 0 10px 28px -12px rgba(158, 43, 64, 0.85); }
+    .btn-primary:hover { background: linear-gradient(135deg, #912538, #b6344b); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .badges span { border: 1px solid var(--line); border-radius: 8px; padding: 4px 9px; background: rgba(255, 255, 255, 0.02); }
+    .section { padding: 18px 0 32px; }
+    .card { border: 1px solid var(--line-2); border-radius: 16px; background: linear-gradient(180deg, rgba(30, 17, 22, 0.85), rgba(14, 8, 10, 0.92)); padding: 22px; margin-bottom: 22px; }
+    .card h2 { margin: 0 0 12px; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+    .card h2::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; justify-content: space-between; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { border: 1px solid var(--line-2); background: rgba(255, 236, 240, 0.04); color: var(--ink-2); font-family: var(--mono); font-size: 11.5px; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+    .pill:hover, .pill.is-active { border-color: var(--accent); background: rgba(158, 43, 64, 0.35); color: #fff; }
+    .grid-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .field { background: rgba(0, 0, 0, 0.35); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+    .field label { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select { width: 100%; background: #0d0709; border: 1px solid var(--line-2); border-radius: 7px; padding: 7px 9px; color: var(--ink); font-family: var(--mono); font-size: 13.5px; }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 18px; }
+    .kpi { border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; background: rgba(12, 7, 9, 0.72); }
+    .kpi span { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .kpi b { display: block; font-size: 22px; font-family: var(--mono); color: #fff; }
+    .kpi small { display: block; font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+    .kpi.good b { color: var(--good); }
+    .kpi.warn b { color: var(--warn); }
+    .kpi.loss b { color: var(--loss); }
+    .wf-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: #0e080a; padding: 10px; }
+    svg#wf-svg { width: 100%; min-width: 620px; height: auto; display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: rgba(12, 7, 9, 0.75); }
+    td.num, th.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+    .code-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+    pre { margin: 0; padding: 14px; border-radius: 10px; border: 1px solid var(--line); background: #0b0608; overflow-x: auto; font-family: var(--mono); font-size: 12.2px; line-height: 1.5; color: #f2dfe3; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 42px; color: var(--muted); font-size: 13px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="https://strongtoweronline.com/"><span class="brand-dot"></span>Strong Tower Consulting · freight-lane-margin-engine</a>
+      <nav class="nav-links" aria-label="Primary links">
+        <a href="https://strongtoweronline.com/calculators/freight-lane-margin-accessorial-simulator">Full Web Simulator</a>
+        <a href="https://strongtoweronline.com/calculators">All 22 Calculators</a>
+        <a href="https://github.com/stjmelliott/freight-lane-margin-engine">GitHub Repo</a>
+        <a href="https://strongtoweronline.com/">Strong Tower Consulting</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Open-Source MIT · Dual Node.js &amp; Python Decimal · v1.0.0</span>
+      <h1>Freight Lane Margin, Deadhead &amp; <em>Operating Ratio</em> Engine</h1>
+      <p class="lead">Zero-dependency Node.js (<code>src/laneMargin.js</code>) and Python <code>Decimal</code> (<code>freight_lane_margin/engine.py</code>) library modeling Asset Carrier and Brokerage/3PL lane profitability, deadhead RPM drag, verified U.S. EIA Form EIA-888 diesel FSC (<code>$5.474/gal</code> Nov 30, 2026), detention/layover/TONU/lumper accessorial sensitivity, QuickPay fees, and break-even solvers.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://strongtoweronline.com/calculators/freight-lane-margin-accessorial-simulator">Launch Full Interactive Simulator on strongtoweronline.com</a>
+        <a class="btn" href="https://github.com/stjmelliott/freight-lane-margin-engine">Browse Source Code on GitHub</a>
+        <a class="btn" href="https://strongtoweronline.com/calculators">Explore All 22 Free Freight Tools</a>
+      </div>
+      <div class="badges">
+        <span>Zero Dependencies</span>
+        <span>EIA Nov 30, 2026: $5.474/gal</span>
+        <span>Asset Carrier &amp; Brokerage/3PL</span>
+        <span>Node.js &gt;= 18 + Python &gt;= 3.9</span>
+        <span>MIT License · Strong Tower Consulting, LLC (Est. 2008)</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2>Interactive Browser-Local Engine Sandbox</h2>
+        <div class="toolbar">
+          <div class="pill-row" id="preset-bar">
+            <button type="button" class="pill is-active" data-preset="midwest_van">Midwest Dry Van (620 mi)</button>
+            <button type="button" class="pill" data-preset="ca_tx_reefer">CA-to-TX Reefer (1,450 mi)</button>
+            <button type="button" class="pill" data-preset="port_drayage">Port Drayage w/ Detention (95 mi)</button>
+            <button type="button" class="pill" data-preset="dedicated_brokerage">Dedicated Brokerage (850 mi)</button>
+          </div>
+          <div class="pill-row" id="diesel-bar" aria-label="EIA Nov 30 regional benchmarks">
+            <button type="button" class="pill" data-diesel="5.474">U.S. $5.474</button>
+            <button type="button" class="pill" data-diesel="5.388">Midwest $5.388</button>
+            <button type="button" class="pill" data-diesel="5.104">Gulf $5.104</button>
+            <button type="button" class="pill" data-diesel="7.184">CA $7.184</button>
+          </div>
+        </div>
+
+        <div class="grid-inputs">
+          <div class="field"><label for="i-mode">Operating Mode</label><select id="i-mode"><option value="carrier">Asset Carrier</option><option value="broker">Brokerage / 3PL</option></select></div>
+          <div class="field"><label for="i-loaded">Loaded Miles</label><input id="i-loaded" type="number" min="1" step="1" value="620"></div>
+          <div class="field"><label for="i-deadhead">Deadhead Miles</label><input id="i-deadhead" type="number" min="0" step="1" value="85"></div>
+          <div class="field"><label for="i-linehaul">Linehaul Rate ($)</label><input id="i-linehaul" type="number" min="0" step="10" value="1680"></div>
+          <div class="field"><label for="i-diesel">EIA Diesel ($/gal)</label><input id="i-diesel" type="number" min="0" step="0.001" value="5.474"></div>
+          <div class="field"><label for="i-peg">Base Peg ($/gal)</label><input id="i-peg" type="number" min="0" step="0.05" value="1.25"></div>
+          <div class="field"><label for="i-mpg">FSC MPG Basis</label><input id="i-mpg" type="number" min="1" step="0.1" value="6.0"></div>
+          <div class="field"><label for="i-det-hrs">Detention Hours</label><input id="i-det-hrs" type="number" min="0" step="0.25" value="1.5"></div>
+          <div class="field"><label for="i-det-rate">Detention Rate ($/hr)</label><input id="i-det-rate" type="number" min="0" step="5" value="75"></div>
+          <div class="field"><label for="i-acc-other">Layover+TONU+Lumper+Stop ($)</label><input id="i-acc-other" type="number" min="0" step="10" value="0"></div>
+          <div class="field"><label for="i-dpay-type">Driver Pay Type</label><select id="i-dpay-type"><option value="cpm">CPM ($/total mi)</option><option value="pct">% of Gross</option></select></div>
+          <div class="field"><label for="i-dpay-val">Driver Pay Value</label><input id="i-dpay-val" type="number" min="0" step="0.01" value="0.68"></div>
+          <div class="field"><label for="i-truck-cpm">Truck CPM ($/mi)</label><input id="i-truck-cpm" type="number" min="0" step="0.01" value="1.92"></div>
+          <div class="field"><label for="i-buy">Carrier Buy (Broker $)</label><input id="i-buy" type="number" min="0" step="10" value="2680"></div>
+          <div class="field"><label for="i-factor">QuickPay / Factor (%)</label><input id="i-factor" type="number" min="0" step="0.25" value="2.0"></div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi" id="k-net-box"><span>Net Operating Margin</span><b id="k-net">$351.40</b><small id="k-net-sub">15.77% · Healthy Margin</small></div>
+          <div class="kpi"><span>Operating / Cost Ratio</span><b id="k-or">84.23%</b><small id="k-or-sub">Breakeven: $3.03/loaded mi</small></div>
+          <div class="kpi"><span>Gross Load Revenue</span><b id="k-gross">$2,228.98</b><small id="k-gross-sub">FSC: $436.48 · Acc: $112.50</small></div>
+          <div class="kpi"><span>Deadhead RPM Drag</span><b id="k-dh">-$0.43/mi</b><small id="k-dh-sub">$3.60 loaded vs $3.16 total mi</small></div>
+          <div class="kpi"><span>Without Accessorials</span><b id="k-noacc">$241.15</b><small id="k-noacc-sub">OR shifts to 88.61%</small></div>
+        </div>
+
+        <div class="wf-wrap">
+          <svg id="wf-svg" viewBox="0 0 880 310" role="img" aria-label="Freight lane margin waterfall chart"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Verified 4-Preset Cross-Engine Parity Table (Node.js &amp; Python Decimal)</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Preset</th>
+                <th>Mode</th>
+                <th class="num">Miles (L / DH)</th>
+                <th class="num">Gross Rev</th>
+                <th class="num">Total Cost</th>
+                <th class="num">Net Margin</th>
+                <th class="num">OR %</th>
+                <th class="num">No-Acc OR</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Midwest Dry Van</td><td>Asset Carrier (CPM)</td><td class="num">620 / 85</td><td class="num">$2,228.98</td><td class="num">$1,877.58</td><td class="num">$351.40</td><td class="num">84.23%</td><td class="num">88.61%</td></tr>
+              <tr><td>CA-to-TX Reefer</td><td>Asset Carrier (% Gross)</td><td class="num">1,450 / 110</td><td class="num">$5,598.60</td><td class="num">$5,019.59</td><td class="num">$579.01</td><td class="num">89.66%</td><td class="num">95.99%</td></tr>
+              <tr><td>Port Drayage w/ Detention</td><td>Asset Carrier (% Gross)</td><td class="num">95 / 42</td><td class="num">$1,007.76</td><td class="num">$854.97</td><td class="num">$152.79</td><td class="num">84.84%</td><td class="num">120.37%</td></tr>
+              <tr><td>Dedicated Brokerage</td><td>Brokerage / 3PL</td><td class="num">850 / 60</td><td class="num">$3,303.40</td><td class="num">$2,754.33</td><td class="num">$549.07</td><td class="num">83.38%</td><td class="num">92.23%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Drop-In Code Usage (Node.js &amp; Python)</h2>
+        <div class="code-grid">
+          <div>
+            <p style="margin:0 0 8px;font-family:var(--mono);font-size:12px;color:var(--accent)">Node.js (src/laneMargin.js — Zero Dependencies)</p>
+<pre>import {
+  LANE_PRESETS,
+  simulateFreightLaneMargin,
+  solveRequiredLinehaul,
+  solveMaxDeadheadMiles,
+} from "./src/index.js";
+
+const res = simulateFreightLaneMargin(LANE_PRESETS.midwest_van);
+console.log(res.netOperatingMarginUsd, res.operatingRatioPct);
+// 351.4  84.23
+console.log(solveMaxDeadheadMiles(LANE_PRESETS.midwest_van, 90));
+// maxDeadheadMiles: 134.42</pre>
+          </div>
+          <div>
+            <p style="margin:0 0 8px;font-family:var(--mono);font-size:12px;color:var(--accent)">Python (freight_lane_margin/engine.py — Decimal)</p>
+<pre>from freight_lane_margin import (
+    LANE_PRESETS,
+    simulate_freight_lane_margin,
+    solve_max_deadhead_miles,
+)
+
+res = simulate_freight_lane_margin(LANE_PRESETS["port_drayage"])
+print(res.operating_ratio_pct, res.or_no_acc_pct)
+# 84.84  120.37
+print(solve_max_deadhead_miles(LANE_PRESETS["port_drayage"], 90))</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-links">
+        <a href="https://strongtoweronline.com/">Strong Tower Consulting, LLC</a>
+        <a href="https://strongtoweronline.com/calculators/freight-lane-margin-accessorial-simulator">Canonical Lane Margin Simulator</a>
+        <a href="https://strongtoweronline.com/calculators">All 22 Freight Calculators</a>
+        <a href="https://strongtoweronline.com/datasets">Open Freight Datasets</a>
+        <a href="https://github.com/stjmelliott/freight-lane-margin-engine">GitHub Repository</a>
+        <a href="https://github.com/stjmelliott">Scott Elliott on GitHub</a>
+      </div>
+      <p style="margin:0">Authored by Scott Elliott · Strong Tower Consulting, LLC (Forest City, Iowa · Operating since 2008 · Minnesota Business File 2948628-2). MIT License.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      var PRESETS = {
+        midwest_van: { mode: "carrier", loaded: 620, deadhead: 85, linehaul: 1680, diesel: 5.474, peg: 1.25, mpg: 6.0, detHrs: 1.5, detRate: 75, accOther: 0, dpayType: "cpm", dpayVal: 0.68, truckCpm: 1.92, buy: 1850, factor: 2.0 },
+        ca_tx_reefer: { mode: "carrier", loaded: 1450, deadhead: 110, linehaul: 3950, diesel: 5.474, peg: 1.25, mpg: 5.5, detHrs: 2.0, detRate: 85, accOther: 365, dpayType: "pct", dpayVal: 28, truckCpm: 2.15, buy: 4650, factor: 1.75 },
+        port_drayage: { mode: "carrier", loaded: 95, deadhead: 42, linehaul: 520, diesel: 5.474, peg: 1.25, mpg: 5.0, detHrs: 3.5, detRate: 95, accOther: 75, dpayType: "pct", dpayVal: 30, truckCpm: 3.85, buy: 810, factor: 2.5 },
+        dedicated_brokerage: { mode: "broker", loaded: 850, deadhead: 60, linehaul: 2380, diesel: 5.474, peg: 1.25, mpg: 6.0, detHrs: 1.0, detRate: 75, accOther: 250, dpayType: "cpm", dpayVal: 0.68, truckCpm: 1.92, buy: 2680, factor: 2.25 }
+      };
+
+      function r2(n) {
+        if (!Number.isFinite(n)) return 0;
+        var s = n < 0 ? -1 : 1;
+        return (s * Math.floor(Math.abs(n) * 100 + 0.5 + 1e-12)) / 100;
+      }
+      function fmt(n) {
+        var s = n < 0 ? "-" : "";
+        return s + "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function shortUsd(n) {
+        var s = n < 0 ? "-" : "";
+        var a = Math.abs(n);
+        if (a >= 1000) return s + "$" + (a / 1000).toFixed(2) + "k";
+        return s + "$" + Math.round(a);
+      }
+      function $(id) { return document.getElementById(id); }
+
+      function loadPreset(key) {
+        var p = PRESETS[key];
+        if (!p) return;
+        $("i-mode").value = p.mode;
+        $("i-loaded").value = p.loaded;
+        $("i-deadhead").value = p.deadhead;
+        $("i-linehaul").value = p.linehaul;
+        $("i-diesel").value = p.diesel;
+        $("i-peg").value = p.peg;
+        $("i-mpg").value = p.mpg;
+        $("i-det-hrs").value = p.detHrs;
+        $("i-det-rate").value = p.detRate;
+        $("i-acc-other").value = p.accOther;
+        $("i-dpay-type").value = p.dpayType;
+        $("i-dpay-val").value = p.dpayVal;
+        $("i-truck-cpm").value = p.truckCpm;
+        $("i-buy").value = p.buy;
+        $("i-factor").value = p.factor;
+        document.querySelectorAll("#preset-bar .pill").forEach(function (b) {
+          b.classList.toggle("is-active", b.dataset.preset === key);
+        });
+        recalc();
+      }
+
+      function recalc() {
+        var mode = $("i-mode").value === "broker" ? "broker" : "carrier";
+        var loaded = Math.max(1, Number($("i-loaded").value) || 1);
+        var deadhead = Math.max(0, Number($("i-deadhead").value) || 0);
+        var totalMiles = loaded + deadhead;
+        var linehaul = Math.max(0, Number($("i-linehaul").value) || 0);
+        var diesel = Math.max(0, Number($("i-diesel").value) || 0);
+        var peg = Math.max(0, Number($("i-peg").value) || 0);
+        var mpg = Math.max(1, Number($("i-mpg").value) || 6);
+        var detHrs = Math.max(0, Number($("i-det-hrs").value) || 0);
+        var detRate = Math.max(0, Number($("i-det-rate").value) || 0);
+        var accOther = Math.max(0, Number($("i-acc-other").value) || 0);
+        var dpayType = $("i-dpay-type").value === "pct" ? "pct" : "cpm";
+        var dpayVal = Math.max(0, Number($("i-dpay-val").value) || 0);
+        var truckCpm = Math.max(0, Number($("i-truck-cpm").value) || 0);
+        var buy = Math.max(0, Number($("i-buy").value) || 0);
+        var factor = Math.max(0, Number($("i-factor").value) || 0);
+
+        var fscPerMi = Math.max(0, diesel - peg) / mpg;
+        var fsc = r2(fscPerMi * loaded);
+        var acc = r2(detHrs * detRate + accOther);
+        var gross = r2(linehaul + fsc + acc);
+        var fin = r2(gross * (factor / 100));
+
+        var driver = 0, lOps = 0, dhOps = 0, cBuy = 0;
+        if (mode === "carrier") {
+          driver = dpayType === "pct" ? r2(gross * (dpayVal / 100)) : r2(dpayVal * totalMiles);
+          lOps = r2(truckCpm * loaded);
+          dhOps = r2(truckCpm * deadhead);
+        } else {
+          cBuy = r2(buy);
+        }
+        var totalCost = mode === "carrier" ? r2(driver + lOps + dhOps + fin) : r2(cBuy + fin);
+        var net = r2(gross - totalCost);
+        var netPct = gross > 0 ? r2((net / gross) * 100) : 0;
+        var orPct = gross > 0 ? r2((totalCost / gross) * 100) : 0;
+        var revL = gross / loaded;
+        var revT = gross / totalMiles;
+        var dhDrag = r2(revL - revT);
+
+        var gNo = r2(linehaul + fsc);
+        var fNo = r2(gNo * (factor / 100));
+        var dNo = (mode === "carrier" && dpayType === "pct") ? r2(gNo * (dpayVal / 100)) : driver;
+        var cNo = mode === "carrier" ? r2(dNo + lOps + dhOps + fNo) : r2(cBuy + fNo);
+        var netNo = r2(gNo - cNo);
+        var orNo = gNo > 0 ? r2((cNo / gNo) * 100) : 0;
+
+        var band = net < 0 ? "Operating Loss" : (netPct < (mode === "carrier" ? 8 : 12) ? "Tight Margin" : "Healthy Margin");
+        var cls = net < 0 ? "loss" : (netPct < (mode === "carrier" ? 8 : 12) ? "warn" : "good");
+
+        $("k-net-box").className = "kpi " + cls;
+        $("k-net").textContent = fmt(net);
+        $("k-net-sub").textContent = netPct.toFixed(2) + "% · " + band;
+        $("k-or").textContent = orPct.toFixed(2) + "%";
+        $("k-or-sub").textContent = "Breakeven: " + fmt(r2(totalCost / loaded)) + "/loaded mi";
+        $("k-gross").textContent = fmt(gross);
+        $("k-gross-sub").textContent = "FSC: " + fmt(fsc) + " · Acc: " + fmt(acc);
+        $("k-dh").textContent = "-" + fmt(dhDrag) + "/mi";
+        $("k-dh-sub").textContent = fmt(r2(revL)) + " loaded vs " + fmt(r2(revT)) + " total mi";
+        $("k-noacc").textContent = fmt(netNo);
+        $("k-noacc-sub").textContent = "OR shifts to " + orNo.toFixed(2) + "%";
+
+        var run = 0;
+        var steps = [
+          { label: "Linehaul", delta: linehaul, start: 0, end: (run = r2(run + linehaul)), color: "#38b593" },
+          { label: "Fuel FSC", delta: fsc, start: run, end: (run = r2(run + fsc)), color: "#38b593" },
+          { label: "Accessorials", delta: acc, start: run, end: (run = r2(run + acc)), color: "#e5a94c" },
+          { label: "Gross Rev", delta: gross, start: 0, end: gross, color: "#c97483" }
+        ];
+        if (mode === "carrier") {
+          steps.push({ label: "Driver Pay", delta: -driver, start: run, end: (run = r2(run - driver)), color: "#b84054" });
+          steps.push({ label: "Loaded Ops", delta: -lOps, start: run, end: (run = r2(run - lOps)), color: "#b84054" });
+          steps.push({ label: "Deadhead", delta: -dhOps, start: run, end: (run = r2(run - dhOps)), color: "#e06b5c" });
+        } else {
+          steps.push({ label: "Carrier Buy", delta: -cBuy, start: run, end: (run = r2(run - cBuy)), color: "#b84054" });
+        }
+        steps.push({ label: "QuickPay", delta: -fin, start: run, end: (run = r2(run - fin)), color: "#c77d4a" });
+        steps.push({ label: "Net Margin", delta: net, start: 0, end: net, color: net >= 0 ? "#5ed4a5" : "#ef6351" });
+
+        drawSvg(steps);
+      }
+
+      function drawSvg(steps) {
+        var svg = $("wf-svg");
+        var ns = "http://www.w3.org/2000/svg";
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        var W = 880, H = 310, padL = 68, padR = 20, padT = 28, padB = 48;
+        var plotW = W - padL - padR, plotH = H - padT - padB;
+        var maxV = 100, minV = 0;
+        steps.forEach(function (s) { maxV = Math.max(maxV, s.start, s.end); minV = Math.min(minV, s.start, s.end); });
+        maxV *= 1.15;
+        if (minV < 0) minV *= 1.2;
+        var rng = Math.max(1, maxV - minV);
+        function yOf(v) { return padT + ((maxV - v) / rng) * plotH; }
+        function el(tag, attrs) {
+          var n = document.createElementNS(ns, tag);
+          Object.keys(attrs).forEach(function (k) { n.setAttribute(k, String(attrs[k])); });
+          svg.appendChild(n);
+          return n;
+        }
+        for (var t = 0; t <= 4; t++) {
+          var v = minV + (rng * t) / 4;
+          var gy = yOf(v);
+          el("line", { x1: padL, y1: gy.toFixed(1), x2: W - padR, y2: gy.toFixed(1), stroke: "#28151a", "stroke-width": 1 });
+          var tx = el("text", { x: padL - 8, y: (gy + 4).toFixed(1), "text-anchor": "end", fill: "#a68f95", "font-family": "Consolas, monospace", "font-size": 10.5 });
+          tx.textContent = shortUsd(v);
+        }
+        el("line", { x1: padL, y1: yOf(0).toFixed(1), x2: W - padR, y2: yOf(0).toFixed(1), stroke: "#8f4c5a", "stroke-width": 1.4 });
+        var slotW = plotW / steps.length;
+        var barW = Math.min(68, Math.max(36, slotW * 0.56));
+        steps.forEach(function (s, i) {
+          var cx = padL + i * slotW + slotW / 2;
+          var x0 = cx - barW / 2;
+          var yTop = Math.min(yOf(s.start), yOf(s.end));
+          var yBot = Math.max(yOf(s.start), yOf(s.end));
+          el("rect", { x: x0.toFixed(1), y: yTop.toFixed(1), width: barW.toFixed(1), height: Math.max(3, yBot - yTop).toFixed(1), rx: 4, fill: s.color, opacity: 0.92 });
+          var vt = el("text", { x: cx.toFixed(1), y: Math.max(14, yTop - 7).toFixed(1), "text-anchor": "middle", fill: "#f7f1f2", "font-family": "Consolas, monospace", "font-size": 11, "font-weight": "700" });
+          vt.textContent = shortUsd(s.delta);
+          var xl = el("text", { x: cx.toFixed(1), y: (H - padB + 22).toFixed(1), "text-anchor": "middle", fill: "#d8c7cb", "font-family": "Consolas, monospace", "font-size": 11 });
+          xl.textContent = s.label;
+        });
+      }
+
+      document.querySelectorAll("#preset-bar .pill").forEach(function (b) {
+        b.addEventListener("click", function () { loadPreset(b.dataset.preset); });
+      });
+      document.querySelectorAll("#diesel-bar .pill").forEach(function (b) {
+        b.addEventListener("click", function () {
+          $("i-diesel").value = b.dataset.diesel;
+          recalc();
+        });
+      });
+      document.querySelectorAll(".grid-inputs input, .grid-inputs select").forEach(function (inp) {
+        inp.addEventListener("input", recalc);
+        inp.addEventListener("change", recalc);
+      });
+      loadPreset("midwest_van");
+    })();
+  </script>
+</body>
+</html>
